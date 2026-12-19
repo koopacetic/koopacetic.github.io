@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<header class="section-header">
+  <h1 class="section-title">{{ page.title }}</h1>
+  {%- if page.description %}<p class="section-desc">{{ page.description }}</p>{% endif %}
+</header>
+{%- if page.section == "writing" %}
+{% include post-list.html label=false %}
+{%- else %}
+{%- assign s = site.data.sections | where: "slug", page.section | first %}
+{% include section-list.html section=s label=false %}
+{%- endif %}
+{{ content }}

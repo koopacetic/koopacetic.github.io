@@ -1,0 +1,28 @@
+{%- comment -%} params: label (true/false), limit (number) {%- endcomment -%}
+{%- assign limit = include.limit | default: 10000 -%}
+<section class="writing" id="writing">
+  {%- unless include.label == false %}
+  <h2 class="section-label"><a href="{{ '/writing/' | relative_url }}">{{ site.writing.title | default: "Writing" }}</a></h2>
+  {%- endunless %}
+  <ol class="post-list">
+    {%- assign prev_year = "" %}
+    {%- for post in site.posts limit: limit %}
+    {%- assign year = post.date | date: "%Y" %}
+    <li class="post-item{% if post.image %} has-image{% endif %}{% if year != prev_year %} first-of-year{% endif %}{% if post.link %} is-link{% endif %}{% if forloop.first %} is-latest{% endif %}" data-year="{{ year }}">
+      <a class="post-link" href="{% if post.link %}{{ post.link }}{% else %}{{ post.url | relative_url }}{% endif %}">
+        {%- if post.image %}
+        <span class="post-thumb"><img src="{{ post.image | split: '#' | first | relative_url }}" alt="" loading="lazy"></span>
+        {%- endif %}
+        <span class="post-year">{{ year }}</span>
+        <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}"><span class="d-day">{{ post.date | date: "%-d" }}</span> <span class="d-month">{{ post.date | date: "%B" }}</span> <span class="d-year">{{ year }}</span></time>
+        <span class="post-title">{{ post.title }}{% if post.link %}<span class="out-arrow" aria-label="(external)"> ↗</span>{% endif %}</span>
+        <span class="post-summary">{{ post.summary | default: post.excerpt | strip_html | truncatewords: 36 }}</span>
+      </a>
+    </li>
+    {%- assign prev_year = year %}
+    {%- endfor %}
+  </ol>
+  {%- if site.posts.size > limit %}
+  <p class="list-more"><a href="{{ '/writing/' | relative_url }}">… all {{ site.writing.title | default: "Writing" | downcase }}</a></p>
+  {%- endif %}
+</section>

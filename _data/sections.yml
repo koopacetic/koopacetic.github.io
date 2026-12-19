@@ -1,0 +1,28 @@
+# Link-out sections shown beside "Writing" in the navigation.
+# Each section gets a full-list page; create one by copying toys.html.
+# List items newest first: the first five appear in the hover menu.
+- title: AI Toys
+  slug: toys
+  url: /toys/
+  description: Interactive pages and experiments, each living in its own repository.
+  items:
+    - title: Deficit Playground
+      url: https://koopacetic.github.io/budget/
+      description: Switch federal budget policy ideas on and off and watch the national debt line respond, compounding interest included.
+      image: /photos/toys/deficit-playground.jpg
+    - title: ERD Explorer
+      url: https://koopacetic.github.io/erd/
+      description: Turns database metadata into an interactive ERD and helps carve a huge schema down to the tables behind one concept.
+      image: /photos/toys/erd-explorer.jpg
+    - title: Pie Slicer
+      url: https://koopacetic.github.io/pie_slicer/
+      description: A drill-down pie and Sankey explorer for hierarchical quantity data.
+      image: /photos/toys/pie-slicer.jpg
+    - title: Book Lineage
+      url: https://koopacetic.github.io/lineage/
+      description: An interactive network and timeline of how books, people and ideas influence one another.
+      image: /photos/toys/book-lineage.jpg
+    - title: Explainers
+      url: https://koopacetic.github.io/explode_explain/
+      description: Long-form pages that build up one concept at a time, with drawings that change as you scroll.
+      image: /photos/toys/explainers.jpg

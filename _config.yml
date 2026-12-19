@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────
+#  Site settings. Content lives in two folders only:
+#    _posts/   one Markdown file per post  (YYYY-MM-DD-slug.md)
+#    photos/   images referenced from posts
+#  Everything else is the "frame" and can be swapped freely.
+# ─────────────────────────────────────────────────────────────
+title: koopacetic
+tagline: Essays, notes, and things made slowly.
+description: A quiet place for writing, with links out to explainers and other small projects.
+author: koopacetic
+lang: en
+url: https://koopacetic.github.io
+baseurl: ""
+
+# Look and feel: assets/css/themes/<look>.css, plus the Google Fonts it uses.
+# (Not "theme:", which Jekyll reserves for gem themes.)
+# To try a different look, add a new theme file and point this at it.
+look: shore
+fonts:
+  - "Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300"
+  - "Lora:ital,wght@0,400;0,500;1,400"
+
+# The "Writing" section (posts). Its full list lives at /writing/.
+writing:
+  title: Writing
+  description: Essays and notes, newest first.
+home_posts: 12      # how many posts the front page lists before "All writing"
+# Optional header image for the front page (used by designs that show one)
+banner: /photos/still-water.jpg
+
+permalink: /:year/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  footnote_backlink: "↩︎"
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude:
+  - README.md
+  - STYLE.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .jekyll-cache

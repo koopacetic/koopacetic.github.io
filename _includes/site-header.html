@@ -1,0 +1,36 @@
+<header class="masthead">
+  <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  {%- if site.tagline %}
+  <p class="site-tagline">{{ site.tagline }}</p>
+  {%- endif %}
+  <nav class="site-nav" aria-label="Sections">
+    <div class="nav-section{% if page.section == 'writing' or page.layout == 'post' %} is-current{% endif %}">
+      <a class="nav-section-link" href="{{ '/writing/' | relative_url }}">{{ site.writing.title | default: "Writing" }}</a>
+      <div class="nav-flyout">
+        <ul>
+          {%- for post in site.posts limit: 5 %}
+          <li><a href="{% if post.link %}{{ post.link }}{% else %}{{ post.url | relative_url }}{% endif %}"><span class="nf-title">{{ post.title }}</span><span class="nf-meta">{{ post.date | date: "%b %Y" }}</span></a></li>
+          {%- endfor %}
+        </ul>
+        <a class="nf-more" href="{{ '/writing/' | relative_url }}">… all {{ site.writing.title | default: "Writing" | downcase }}</a>
+      </div>
+    </div>
+    {%- for s in site.data.sections %}
+    <div class="nav-section{% if page.section == s.slug %} is-current{% endif %}">
+      <a class="nav-section-link" href="{{ s.url | relative_url }}">{{ s.title }}</a>
+      <div class="nav-flyout">
+        <ul>
+          {%- for x in s.items limit: 5 %}
+          <li><a href="{{ x.url }}"><span class="nf-title">{{ x.title }}</span><span class="nf-meta">↗</span></a></li>
+          {%- endfor %}
+        </ul>
+        <a class="nf-more" href="{{ s.url | relative_url }}">… all {{ s.title }}</a>
+      </div>
+    </div>
+    {%- endfor %}
+  </nav>
+  <button type="button" class="theme-toggle" aria-label="Switch between light and dark">
+    <svg class="tt-light" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    <svg class="tt-dark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+</header>

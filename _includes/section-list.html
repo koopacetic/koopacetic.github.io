@@ -1,0 +1,20 @@
+{%- comment -%} params: section (from _data/sections.yml), label (true/false) {%- endcomment -%}
+{%- assign s = include.section -%}
+<section class="link-section" id="{{ s.slug }}">
+  {%- unless include.label == false %}
+  <h2 class="section-label"><a href="{{ s.url | relative_url }}">{{ s.title }}</a></h2>
+  {%- endunless %}
+  <ul class="link-list">
+    {%- for x in s.items %}
+    <li class="link-item{% if x.image %} has-image{% endif %}">
+      <a class="link-card" href="{{ x.url }}">
+        {%- if x.image %}
+        <span class="post-thumb"><img src="{{ x.image | relative_url }}" alt="" loading="lazy"></span>
+        {%- endif %}
+        <span class="link-title">{{ x.title }} <span class="out-arrow" aria-hidden="true">↗</span></span>
+        <span class="link-desc">{{ x.description }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

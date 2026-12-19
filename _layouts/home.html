@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{%- if site.banner %}
+<figure class="home-banner"><img src="{{ site.banner | relative_url }}" alt=""></figure>
+{%- endif %}
+<div class="home-panel">
+{%- if site.description %}
+<section class="intro">
+  <p>{{ site.description }}</p>
+</section>
+{%- endif %}
+{% include post-list.html limit=site.home_posts %}
+{%- for s in site.data.sections %}
+{% include section-list.html section=s %}
+{%- endfor %}
+{{ content }}
+</div>

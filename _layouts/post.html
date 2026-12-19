@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<article class="post{% if page.link %} is-link{% endif %}{% if page.image %} has-cover{% endif %}">
+  <p class="back-home"><a href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> Home</a></p>
+  {%- if page.image %}
+  <figure class="post-cover"><img src="{{ page.image | split: '#' | first | relative_url }}" alt=""></figure>
+  {%- endif %}
+  <div class="post-panel">
+    <header class="post-header">
+      <time class="post-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <h1 class="post-title">{{ page.title }}</h1>
+      {%- if page.summary %}
+      <p class="post-summary">{{ page.summary }}</p>
+      {%- endif %}
+      {%- if page.tags.size > 0 %}
+      <p class="post-meta">{{ page.tags | join: " · " }}</p>
+      {%- endif %}
+    </header>
+    <div class="prose">
+      {{ content }}
+    </div>
+    {%- if page.link %}
+    <p class="post-outlink"><a href="{{ page.link }}">{{ page.link_text | default: "Visit" }} <span aria-hidden="true">↗</span></a></p>
+    {%- endif %}
+    <nav class="post-nav" aria-label="More writing">
+      {%- if page.previous %}
+      <a class="prev" href="{{ page.previous.url | relative_url }}"><span class="dir">Earlier</span><span class="t">{{ page.previous.title }}</span></a>
+      {%- endif %}
+      {%- if page.next %}
+      <a class="next" href="{{ page.next.url | relative_url }}"><span class="dir">Later</span><span class="t">{{ page.next.title }}</span></a>
+      {%- endif %}
+    </nav>
+  </div>
+</article>

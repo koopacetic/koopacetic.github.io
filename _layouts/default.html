@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+{% include head.html %}
+</head>
+<body class="layout-{{ page.layout | default: 'default' }}">
+<div class="backdrop" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="ambient-fixed" aria-hidden="true"{% if site.banner %} style="background-image: url('{{ site.banner | relative_url }}')"{% endif %}></div>
+<div class="site">
+  {% include site-header.html %}
+  <main class="main" id="main">
+    {{ content }}
+  </main>
+  {% include site-footer.html %}
+</div>
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>
