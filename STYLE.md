@@ -101,8 +101,10 @@ individual rules.
   - On touch screens (`hover: none`) the menus are hidden and the link goes to
     the full page.
 - **Home page:** a banner (3:1 or 5:2) with the text panel overlapping its
-  bottom by about 7rem. The panel holds the intro line, the timeline, then
-  "AI Toys" rows (a 16:10 thumbnail and text).
+  bottom by about 7rem. The panel holds the intro line, the timeline, then a
+  plain list of links to each section (title and one-line description, no
+  thumbnails). Item cards (a 16:10 thumbnail and text) appear only on each
+  section's own page.
 - **Timeline item:** date column 4.25rem, spine column 2.25rem, text, and a
   5.5rem square thumbnail. With no thumbnail, the text spans the full width.
   The year appears as a pill on the spine where the year changes.

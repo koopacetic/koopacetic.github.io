@@ -11,8 +11,14 @@ layout: default
 </section>
 {%- endif %}
 {% include post-list.html limit=site.home_posts %}
-{%- for s in site.data.sections %}
-{% include section-list.html section=s %}
-{%- endfor %}
+{%- if site.data.sections.size > 0 %}
+<nav class="section-links" aria-label="Sections">
+  <ul>
+    {%- for s in site.data.sections %}
+    <li><a href="{{ s.url | relative_url }}"><span class="section-link-title">{{ s.title }} <span aria-hidden="true">→</span></span>{% if s.description %} <span class="section-link-desc">{{ s.description }}</span>{% endif %}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>
+{%- endif %}
 {{ content }}
 </div>

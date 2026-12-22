@@ -10,6 +10,10 @@
       url: https://koopacetic.github.io/budget/
       description: Switch federal budget policy ideas on and off and watch the national debt line respond, compounding interest included.
       image: /photos/toys/deficit-playground.jpg
+    - title: King Carter Lineage
+      url: https://koopacetic.github.io/carter/
+      description: A sourced lineage, timeline and map tracing Robert "King" Carter's Corotoman estate down to its last direct heir.
+      image: /photos/toys/carter-lineage.jpg
     - title: ERD Explorer
       url: https://koopacetic.github.io/erd/
       description: Turns database metadata into an interactive ERD and helps carve a huge schema down to the tables behind one concept.
@@ -26,3 +30,16 @@
       url: https://koopacetic.github.io/explode_explain/
       description: Long-form pages that build up one concept at a time, with drawings that change as you scroll.
       image: /photos/toys/explainers.jpg
+- title: Games
+  slug: games
+  url: /games/
+  description: Small puzzles and games to play in the browser.
+  items:
+    - title: KenKen
+      url: https://koopacetic.github.io/kenken/
+      description: Timed runs of KenKen puzzles, flat or climbing in size and difficulty. Every board has a unique solution, and a link replays the same run.
+      image: /photos/games/kenken.jpg
+    - title: Mini Crossword
+      url: https://koopacetic.github.io/crossword/
+      description: A fresh mini crossword every time. Pick a weekday for difficulty, and share the link to share the puzzle.
+      image: /photos/games/mini-crossword.jpg
