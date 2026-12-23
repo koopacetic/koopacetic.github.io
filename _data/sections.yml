@@ -6,6 +6,10 @@
   url: /toys/
   description: Interactive pages and experiments, each living in its own repository.
   items:
+    - title: Gearworks
+      url: https://koopacetic.github.io/gears/
+      description: A hands-on explainer of gears and mechanisms, from winches and pulleys to planetary sets and linkages. Every exhibit can be turned by hand.
+      image: /photos/toys/gearworks.jpg
     - title: Ebook Binder
       url: https://koopacetic.github.io/ebook/
       description: Turns a DRM-free EPUB into print-ready PDFs for hand bookbinding, folded signatures included. Everything runs in the browser.
