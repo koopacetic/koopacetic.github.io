@@ -6,6 +6,10 @@
   url: /toys/
   description: Interactive pages and experiments, each living in its own repository.
   items:
+    - title: Ebook Binder
+      url: https://koopacetic.github.io/ebook/
+      description: Turns a DRM-free EPUB into print-ready PDFs for hand bookbinding, folded signatures included. Everything runs in the browser.
+      image: /photos/toys/ebook-binder.jpg
     - title: Deficit Playground
       url: https://koopacetic.github.io/budget/
       description: Switch federal budget policy ideas on and off and watch the national debt line respond, compounding interest included.
